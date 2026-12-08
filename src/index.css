@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #1b4332;
+  --color-forest-deep: #12291f;
+  --color-sand: #f3ecdd;
+  --color-sand-deep: #e7dcc3;
+  --color-electric: #7c3aed;
+  --color-electric-deep: #6d28d9;
+}
+
+@layer base {
+  body {
+    @apply bg-sand text-forest antialiased;
+  }
+}
