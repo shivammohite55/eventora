@@ -7,13 +7,20 @@
   --color-forest-deep: #12291f;
   --color-sand: #f3ecdd;
   --color-sand-deep: #e7dcc3;
+  --color-surface: #fbf6ea;
   --color-electric: #7c3aed;
   --color-electric-deep: #6d28d9;
+  --font-display: "Bricolage Grotesque", "Public Sans", system-ui, sans-serif;
 }
 
 @layer base {
   body {
     @apply bg-sand text-forest antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
   }
 }
 

@@ -1,92 +1,80 @@
-import { AtSign, CalendarDays, MapPin, Sparkles } from "lucide-react"
+import { useState } from "react"
+import { getEvent } from "./data/events"
+import { Footer, Header, type View } from "./components/Header"
+import { HomePage } from "./pages/HomePage"
+import { EventDetailPage } from "./pages/EventDetailPage"
+import { PlannerPage } from "./pages/PlannerPage"
+import { MyPlansPage } from "./pages/MyPlansPage"
+import { SubmitPage } from "./pages/SubmitPage"
+import { Button } from "./components/ui/button"
 
 export default function App() {
+  const [view, setView] = useState<View>("home")
+  const [eventId, setEventId] = useState<string | null>(null)
+  const [plannerSeed, setPlannerSeed] = useState<{
+    date?: string
+    eventId?: string
+  } | null>(null)
+  const [plannerNonce, setPlannerNonce] = useState(0)
+
+  const go = (v: View) => {
+    setView(v)
+    window.scrollTo({ top: 0 })
+  }
+  const openEvent = (id: string) => {
+    setEventId(id)
+    setView("event")
+    window.scrollTo({ top: 0 })
+  }
+  const goPlanner = (seed?: { date?: string; eventId?: string }) => {
+    setPlannerSeed(seed ?? null)
+    setPlannerNonce((n) => n + 1)
+    setView("planner")
+    window.scrollTo({ top: 0 })
+  }
+
+  const event = eventId ? getEvent(eventId) : undefined
+
   return (
     <div className="min-h-screen bg-sand text-forest">
-      <header className="bg-forest text-sand">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <a href="#" className="text-2xl font-bold tracking-tight">
-            Eventora
-          </a>
-          <nav className="flex items-center gap-6 text-sm">
-            <a href="#events" className="hover:underline">
-              Events
-            </a>
-            <a href="#planner" className="hover:underline">
-              Day planner
-            </a>
-            <a
-              href="https://www.instagram.com/openforall26"
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-1.5 hover:underline"
-            >
-              <AtSign className="h-4 w-4" /> @openforall26
-            </a>
-          </nav>
-        </div>
-      </header>
-
-      <main>
-        <section className="mx-auto max-w-6xl px-6 py-16">
-          <p className="flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-electric">
-            <Sparkles className="h-4 w-4" /> Pune college events
-          </p>
-          <h1 className="mt-4 max-w-2xl text-5xl font-bold leading-tight">
-            Discover events. Plan your day.
-          </h1>
-          <p className="mt-4 max-w-xl text-lg opacity-80">
-            Every event in one feed, with a 7-second brief that tells you what is in it
-            and how it helps you — then a day plan that fits the events you pick, with
-            travel time, cost and breaks.
-          </p>
-          <a
-            href="#planner"
-            className="mt-8 inline-block rounded-full bg-electric px-6 py-3 font-semibold text-white shadow-lg transition hover:bg-electric-deep"
-          >
-            Build my day plan
-          </a>
-        </section>
-
-        <section id="events" className="mx-auto max-w-6xl px-6 pb-16">
-          <h2 className="flex items-center gap-2 text-2xl font-bold">
-            <CalendarDays className="h-6 w-6" /> Upcoming events
-          </h2>
-          <div className="mt-6 rounded-2xl border border-forest/15 bg-white/60 p-8 text-center">
-            <p className="text-lg font-medium">No events yet — check back soon.</p>
-            <p className="mt-2 opacity-70">
-              Events will appear here once organisers start submitting them.
-            </p>
-          </div>
-        </section>
-
-        <section id="planner" className="mx-auto max-w-6xl px-6 pb-16">
-          <h2 className="flex items-center gap-2 text-2xl font-bold">
-            <MapPin className="h-6 w-6" /> Day planner
-          </h2>
-          <p className="mt-4 max-w-xl opacity-80">
-            Tell us your college, branch and interests, pick the events you want, and
-            Eventora builds your day — departure time, travel between events, costs and
-            breaks. If everything does not fit in one day, it suggests the best two for
-            you.
-          </p>
-        </section>
+      <Header view={view} onNavigate={go} />
+      <main className="mx-auto max-w-6xl px-6 pb-16">
+        {view === "home" && (
+          <HomePage
+            onOpenEvent={openEvent}
+            onGoPlanner={() => goPlanner()}
+            onGoSubmit={() => go("submit")}
+          />
+        )}
+        {view === "event" &&
+          (event ? (
+            <EventDetailPage
+              event={event}
+              onBack={() => go("home")}
+              onPlanDay={(e) => goPlanner({ date: e.date, eventId: e.id })}
+            />
+          ) : (
+            <div className="pt-16 text-center">
+              <p className="text-xl font-semibold">
+                That event isn&apos;t listed any more.
+              </p>
+              <Button className="mt-4" variant="outline" onClick={() => go("home")}>
+                Back to all events
+              </Button>
+            </div>
+          ))}
+        {view === "planner" && (
+          <PlannerPage
+            key={plannerNonce}
+            seed={plannerSeed}
+            onViewPlans={() => go("plans")}
+            onGoSubmit={() => go("submit")}
+          />
+        )}
+        {view === "plans" && <MyPlansPage onGoPlanner={() => goPlanner()} />}
+        {view === "submit" && <SubmitPage />}
       </main>
-
-      <footer className="bg-forest-deep py-8 text-sand">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-6 sm:flex-row sm:items-center">
-          <p className="font-semibold">Eventora</p>
-          <p className="text-sm opacity-70">Made for Pune college students.</p>
-          <a
-            href="https://www.instagram.com/openforall26"
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-1.5 text-sm hover:underline"
-          >
-            <AtSign className="h-4 w-4" /> @openforall26
-          </a>
-        </div>
-      </footer>
+      <Footer />
     </div>
   )
 }
