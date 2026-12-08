@@ -167,7 +167,14 @@ export function buildDayPlan(
       totalCostInr += t.costInr
       const arrive = eventEndMinutes(e) + t.minutes
       const gap = timeToMinutes(nxt.startTime) - arrive
-      const travelText = `${t.minutes} min${t.km ? ` · approx ${t.km} km` : ""} · ${t.costInr === 0 ? "Free" : `about ₹${t.costInr}`} · ${t.mode}${t.rough ? " (rough estimate)" : ""}. You reach by ${formatTime12(arrive)}`
+      const travelCore = `${t.minutes} min${t.km ? ` · approx ${t.km} km` : ""} · ${t.costInr === 0 ? "Free" : `about ₹${t.costInr}`} · ${t.mode}${t.rough ? " (rough estimate)" : ""}`
+      // In the break branch the travel item is timestamped at the latest
+      // departure (next start minus travel), so the arrival shown must be
+      // that departure plus travel — i.e. the next event's start — not the
+      // arrival if you left the moment the previous event ended. Showing
+      // the early arrival next to the late departure read as arriving
+      // before leaving (e.g. depart 1:44 PM, "reach by 1:16 PM").
+      const travelText = `${travelCore}. You reach by ${formatTime12(arrive)}`
       if (gap >= 20) {
         items.push({
           kind: "break",
@@ -181,7 +188,7 @@ export function buildDayPlan(
           kind: "travel",
           timeMinutes: timeToMinutes(nxt.startTime) - t.minutes,
           title: `Travel: ${e.area} → ${nxt.area}`,
-          text: `${travelText}.`,
+          text: `${travelCore}. You reach by ${formatTime12(timeToMinutes(nxt.startTime))}.`,
         })
       } else {
         items.push({

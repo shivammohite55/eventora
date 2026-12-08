@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test"
+import { expect, type Page } from "@playwright/test"
 
 /**
  * Test-only events. These are NEVER in the production events array — they
@@ -112,12 +112,25 @@ export async function fillStep1(page: Page) {
  * Pick a Radix Select option by keyboard typeahead + Enter. Mouse-clicking
  * the option is unreliable for the 19-area home list: it flips upward and
  * its first option lands above the viewport, where no click can reach it.
- * Keyboard selection works regardless of dropdown geometry.
+ * Keyboard selection works regardless of dropdown geometry — but only once
+ * the options have mounted. Typing before the dropdown renders silently
+ * selects the wrong area (flaked once in verification: home came out as
+ * Aundh instead of Akurdi), so wait for the option first and verify the
+ * trigger shows the chosen value afterwards.
  */
 async function selectByTyping(page: Page, label: string, text: string) {
   await page.getByLabel(label).click()
-  await page.keyboard.type(text)
+  await page
+    .getByRole("option", { name: text })
+    .first()
+    .waitFor({ state: "visible" })
+  // Type slowly: with no delay, Radix's typeahead drops keystrokes after
+  // the space in a multi-word value ("Computer Engineering" came out as
+  // "Civil" or "Commerce / Management" in a probe — 0/3 at delay 0, 3/3 at
+  // delay 60). Verify the trigger afterwards so a wrong pick fails loudly.
+  await page.keyboard.type(text, { delay: 60 })
   await page.keyboard.press("Enter")
+  await expect(page.getByLabel(label)).toContainText(text)
 }
 
 /** Check the pick checkbox for the event with this name. */

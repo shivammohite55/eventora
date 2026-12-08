@@ -98,6 +98,9 @@ test("planner builds a fitting day plan and saves it to My Plans", async ({
   await expect(timeline).toContainText("CodeSprint Day-Long Hackathon")
   await expect(timeline).toContainText("Afternoon Design Sprint")
   await expect(timeline).toContainText(/Coffee \d+ min break/)
+  // The break-branch travel leg is timestamped at the latest departure, so
+  // the arrival shown must match it (departure + travel = next start).
+  await expect(timeline).toContainText("You reach by 3:00 PM")
   await expect(page.getByText(/min travelling/)).toBeVisible()
   await expect(page.getByText(/estimated travel cost/)).toBeVisible()
 
