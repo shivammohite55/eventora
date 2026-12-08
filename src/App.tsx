@@ -1,4 +1,4 @@
-import { CalendarDays, Instagram, MapPin, Sparkles } from "lucide-react"
+import { AtSign, CalendarDays, MapPin, Sparkles } from "lucide-react"
 
 export default function App() {
   return (
@@ -21,7 +21,7 @@ export default function App() {
               rel="noreferrer"
               className="flex items-center gap-1.5 hover:underline"
             >
-              <Instagram className="h-4 w-4" /> @openforall26
+              <AtSign className="h-4 w-4" /> @openforall26
             </a>
           </nav>
         </div>
@@ -83,7 +83,7 @@ export default function App() {
             rel="noreferrer"
             className="flex items-center gap-1.5 text-sm hover:underline"
           >
-            <Instagram className="h-4 w-4" /> @openforall26
+            <AtSign className="h-4 w-4" /> @openforall26
           </a>
         </div>
       </footer>
