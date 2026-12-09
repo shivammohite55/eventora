@@ -1,4 +1,7 @@
 # Eventora
+Live site: https://shivammohite55.github.io/eventora/
+
+
 
 Eventora is an event discovery and day planner for Pune college students.
 It is built by Shivam and a friend, with the Instagram page
