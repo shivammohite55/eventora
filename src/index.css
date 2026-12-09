@@ -27,6 +27,7 @@
 @theme inline {
   --animate-marquee: marquee var(--duration) infinite linear;
   --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  --animate-shimmer: shimmer 2.4s infinite linear;
   @keyframes marquee {
   from {
     transform: translateX(0);
@@ -42,5 +43,20 @@
   to {
     transform: translateY(calc(-100% - var(--gap)));
     }
+  }
+  @keyframes shimmer {
+  from {
+    background-position: 200% 0;
+    }
+  to {
+    background-position: -200% 0;
+    }
+  }
+}
+
+/* The ticker strip never moves when the visitor prefers reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .ticker-strip .animate-marquee {
+    animation: none;
   }
 }
