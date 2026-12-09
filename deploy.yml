@@ -1,0 +1,62 @@
+# Deploy Eventora to GitHub Pages on every push to main.
+#
+# The site is a static Vite build. The Supabase credentials come from
+# repository secrets (Settings -> Secrets and variables -> Actions):
+#   VITE_SUPABASE_URL       the Supabase Project URL
+#   VITE_SUPABASE_ANON_KEY  the Supabase Publishable / anon key
+# No real URL or key lives in this file, in the code, or in the repo.
+# The build also succeeds with the secrets unset (local development and
+# this repo's own CI before the backend is wired up): the app then runs
+# with the localStorage fallback and no sign-in, exactly as it does today.
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
