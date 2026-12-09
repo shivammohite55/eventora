@@ -1,8 +1,6 @@
 # Eventora
 Live site: https://shivammohite55.github.io/eventora/
 
-
-
 Eventora is an event discovery and day planner for Pune college students.
 It is built by Shivam and a friend, with the Instagram page
 [@openforall26](https://www.instagram.com/openforall26) posting event
@@ -39,8 +37,8 @@ brand (30%), electric purple is used only on the primary call-to-action
 React 19 + TypeScript + Vite 7 + Tailwind CSS v4, with
 [shadcn/ui](https://ui.shadcn.com) primitives, [Motion](https://motion.dev)
 as the single animation engine, [Lucide](https://lucide.dev) icons, and
-[Magic UI](https://magicui.design) effects (blur-fade on the hero;
-marquee installed for when events exist). The backend is
+[Magic UI](https://magicui.design) effects (blur-fade entrances; marquee
+ticker under the hero). The backend is
 [Supabase](https://supabase.com) (PostgreSQL + Auth), wired in as an
 optional layer — see "Data layer". Tests run in
 [Playwright](https://playwright.dev).
