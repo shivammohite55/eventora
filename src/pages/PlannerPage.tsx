@@ -44,6 +44,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { PlanTimeline } from "@/components/PlanTimeline"
+import { Reveal } from "@/components/Reveal"
 import { cn } from "@/lib/utils"
 
 type Step = 1 | 2 | 3
@@ -271,8 +272,9 @@ export function PlannerPage({
   const firstName = profile ? profile.name.split(" ")[0] : name.split(" ")[0]
 
   return (
-    <div className="pt-10">
-      <h1 className="text-4xl font-bold">Plan my day</h1>
+    <Reveal>
+      <div className="pt-10">
+        <h1 className="text-4xl font-bold">Plan my day</h1>
       <p className="mt-3 max-w-2xl text-lg text-forest/80">
         Three quick steps.{" "}
         {auth.configured && auth.user
@@ -713,5 +715,6 @@ export function PlannerPage({
         </DialogContent>
       </Dialog>
     </div>
+    </Reveal>
   )
 }

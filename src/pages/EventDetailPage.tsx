@@ -6,6 +6,7 @@ import type { EventItem } from "@/types"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { PosterArt } from "@/components/PosterArt"
+import { Reveal } from "@/components/Reveal"
 
 export function EventDetailPage({
   event,
@@ -17,8 +18,9 @@ export function EventDetailPage({
   onPlanDay: (event: EventItem) => void
 }) {
   return (
-    <div className="pt-6">
-      <Button variant="ghost" onClick={onBack}>
+    <Reveal>
+      <div className="pt-6">
+        <Button variant="ghost" onClick={onBack}>
         <ArrowLeft data-icon="inline-start" aria-hidden="true" />
         All events
       </Button>
@@ -190,5 +192,6 @@ export function EventDetailPage({
         </Card>
       </div>
     </div>
+    </Reveal>
   )
 }
