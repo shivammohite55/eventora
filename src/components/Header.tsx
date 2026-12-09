@@ -20,12 +20,12 @@ export function Header({
 }) {
   const auth = useAuth()
   return (
-    <header className="sticky top-0 z-40 bg-forest text-sand">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-forest text-sand">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-6 py-4">
         <button
           type="button"
           onClick={() => onNavigate("home")}
-          className="font-display text-2xl font-bold tracking-tight"
+          className="font-display text-2xl font-bold tracking-tight transition-colors hover:text-white"
         >
           Eventora
         </button>
@@ -42,7 +42,7 @@ export function Header({
               className={cn(
                 item.id === "planner"
                   ? "rounded-full bg-electric px-4 py-2 font-semibold text-white transition hover:bg-electric-deep"
-                  : "font-medium hover:underline",
+                  : "font-medium transition-colors hover:underline",
                 view === item.id &&
                   item.id !== "planner" &&
                   "font-bold underline underline-offset-4",
@@ -61,7 +61,7 @@ export function Header({
               <button
                 type="button"
                 onClick={() => void auth.signOut()}
-                className="flex items-center gap-1.5 text-sm font-medium hover:underline"
+                className="flex items-center gap-1.5 text-sm font-medium transition-colors hover:underline"
               >
                 <LogOut className="size-4" aria-hidden="true" />
                 Sign out
@@ -72,7 +72,7 @@ export function Header({
               type="button"
               onClick={() => onNavigate("auth")}
               aria-current={view === "auth" ? "page" : undefined}
-              className="text-sm font-medium hover:underline"
+              className="text-sm font-medium transition-colors hover:underline"
             >
               Sign in
             </button>
@@ -81,7 +81,7 @@ export function Header({
             href="https://www.instagram.com/openforall26"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center gap-1.5 text-sm hover:underline"
+            className="flex items-center gap-1.5 text-sm transition-colors hover:underline"
           >
             <AtSign className="size-4" aria-hidden="true" />
             @openforall26
@@ -94,7 +94,7 @@ export function Header({
 
 export function Footer() {
   return (
-    <footer className="bg-forest-deep py-8 text-sand">
+    <footer className="border-t border-white/10 bg-forest-deep py-8 text-sand">
       <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-6 sm:flex-row sm:items-center">
         <div>
           <p className="font-display text-lg font-bold">Eventora</p>
@@ -107,7 +107,7 @@ export function Footer() {
           href="https://www.instagram.com/openforall26"
           target="_blank"
           rel="noreferrer"
-          className="flex items-center gap-1.5 text-sm hover:underline"
+          className="flex items-center gap-1.5 text-sm transition-colors hover:underline"
         >
           <AtSign className="size-4" aria-hidden="true" />
           @openforall26 on Instagram

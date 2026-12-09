@@ -28,7 +28,7 @@ export function EventCard({
           onOpen(event.id)
         }
       }}
-      className="cursor-pointer overflow-hidden transition-shadow hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric"
+      className="cursor-pointer overflow-hidden transition-all duration-300 motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric motion-reduce:transition-none"
     >
       <PosterArt
         eventId={event.id}
